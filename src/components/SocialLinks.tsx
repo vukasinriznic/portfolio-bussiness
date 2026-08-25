@@ -51,9 +51,9 @@ function SocialLinkItem({ social }: { social: (typeof socialLinks)[number] }) {
           <Icon size={13} strokeWidth={2} />
         </span>
         {social.label === "Afera Digital" ? (
-          <>
-            Afera<span className="hidden min-[372px]:inline">Digital</span>
-          </>
+          <span>
+            Afera<span className="hidden min-[372px]:inline"> Digital</span>
+          </span>
         ) : (
           social.label
         )}
