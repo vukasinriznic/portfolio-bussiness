@@ -60,6 +60,7 @@ export function ContactForm() {
   const [budget, setBudget] = useState<string | null>(null);
   const [urgency, setUrgency] = useState<string | null>(null);
   const [showValidation, setShowValidation] = useState(false);
+  const [startedAt] = useState(() => Date.now());
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -79,6 +80,8 @@ export function ContactForm() {
       budget: budgetOptions.find((o) => o.value === budget)?.label,
       urgency: urgencyOptions.find((o) => o.value === urgency)?.label,
       description: formData.get("description"),
+      company: formData.get("company"),
+      startedAt,
     };
 
     try {
@@ -115,6 +118,15 @@ export function ContactForm() {
       onSubmit={handleSubmit}
       className="rounded-md border border-[#525252] bg-white p-6 shadow-sm sm:p-8"
     >
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 opacity-0"
+      />
+
       <div className="flex flex-col gap-6">
         <div>
           <label htmlFor="name" className={labelClass}>

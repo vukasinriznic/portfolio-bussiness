@@ -19,6 +19,22 @@ export function Services() {
       id="services"
       className="relative w-full overflow-hidden bg-surface pb-[64px] pt-[96px] sm:pb-[100px] sm:pt-[180px]"
     >
+      {/* Preload every accordion preview image so it's already cached before first click */}
+      <div aria-hidden className="invisible absolute h-0 w-0 overflow-hidden">
+        {services.map((service) => (
+          <Image
+            key={service.image}
+            src={service.image}
+            alt=""
+            width={288}
+            height={162}
+            quality={90}
+            sizes="1024px"
+            priority
+          />
+        ))}
+      </div>
+
       <SectionLabel text="Usluge" />
 
       <div
