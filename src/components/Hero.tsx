@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import { Home, Phone } from "lucide-react";
@@ -53,6 +54,17 @@ const mobileSocialPosition: Record<string, string> = {
 };
 
 export function Hero({ photoSrc }: { photoSrc: string | null }) {
+  // Locked once on mount instead of a CSS viewport unit (svh/dvh): some
+  // in-app webviews (e.g. Instagram's) resize the reported viewport height
+  // as their own chrome collapses on scroll, which makes an svh/dvh-sized
+  // box grow/shrink mid-scroll and looks like the photo is "zooming in".
+  // Measuring once and setting a fixed pixel height sidesteps that entirely.
+  const [mobilePhotoHeight, setMobilePhotoHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    setMobilePhotoHeight(window.innerHeight * 0.52);
+  }, []);
+
   return (
     <section id="home" className="relative w-full shrink-0 md:h-screen">
       {/* Mobile hero */}
@@ -61,7 +73,8 @@ export function Hero({ photoSrc }: { photoSrc: string | null }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative h-[52svh] w-full overflow-hidden bg-ghost"
+          style={mobilePhotoHeight ? { height: mobilePhotoHeight } : undefined}
+          className={`relative w-full overflow-hidden bg-ghost ${mobilePhotoHeight ? "" : "h-[52svh]"}`}
         >
           <div className="absolute inset-0 translate-y-3">
             <ProfilePhoto src={photoSrc} />
