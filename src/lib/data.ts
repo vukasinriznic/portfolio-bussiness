@@ -60,6 +60,13 @@ export const projects: {
     featured: true,
   },
   {
+    title: "Daj Peticu",
+    tags: ["E-Commerce", "Next.js"],
+    image: "/projects/dajpeticu.jpg",
+    url: "https://www.dajpeticu.shop",
+    featured: true,
+  },
+  {
     title: "Elevation Worship",
     tags: ["Landing Page", "Webflow"],
     image: "/projects/elevationworship.jpg",
@@ -70,6 +77,7 @@ export const projects: {
     tags: ["Web App", "Laravel"],
     image: "/projects/tahoservice.jpg",
     url: "https://tahoservice.onrender.com/login",
+    featured: true,
   },
   {
     title: "Provenance",

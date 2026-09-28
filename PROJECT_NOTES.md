@@ -496,6 +496,11 @@ Korisnik je otvorio sajt preko Instagram linktree linka (in-app webview, adresna
 - **Ako se ikad opet pojavi sličan "vizuelni skok/zum" bag specifično u nekom in-app browseru (Instagram, TikTok, Facebook itd.) a NE u običnom mobilnom Chrome/Safari-ju** — prvo posumnjaj na `vh`-porodicu CSS jedinica, taj IN-APP webview verovatno ne implementira `svh`/`dvh` isto kao pravi browser. Rešenje je isto: izmeri `window.innerHeight` jednom preko JS-a i zaključaj kao px, ne oslanjaj se na CSS.
 - **NIJE testirano uživo u Instagram webview-u** (nemam pristup toj okolini) — fix je logički izveden iz uzroka i verifikovan da radi ispravno u regularnom mobile Chrome/Safari emulaciji (Browser pane, 375×812), ali korisnik treba da POTVRDI da je problem nestao u samom Instagram in-app browseru posle push-a.
 
+### Dodat projekat: Daj Peticu (2026-09-28)
+- `data.ts` `projects`: `Daj Peticu`, tagovi `E-Commerce` + `Next.js`, link `https://www.dajpeticu.shop`, slika `public/projects/dajpeticu.jpg` (1900×866, isti ~2.2:1 odnos kao ostale). Postavljen 4. u nizu (posle Patriot Winery), Kasnije istaknut na početnoj zajedno sa TahoService (`featured: true` na oba). Početna sad prikazuje 6 projekata (2 kolone x 3 reda): Ancora, Matiola, Patriot Winery, Daj Peticu, TahoService, Provenance; `/projekti` prikazuje svih 8.
+- Slika je snimak hero-a živog sajta (puppeteer-core privremeno instaliran u scratchpad, NE u projekat, koristi instaliran Chrome; klik na "Odbijam" za cookie baner pre snimka da baner ne uđe u kadar). Izvorni projekat je u `C:\Sites_business\DAJPETICU` (Next.js + Supabase + Resend, GitHub `vukasinriznic/dajpeticu`).
+- Tehnika za buduće screenshot-ove projekata: `puppeteer-core` + `executablePath` Chrome, viewport 1900×866, `type: 'jpeg', quality: 90`.
+
 ## Nerešeno/napomene za oprez
 
 - ✅ **Google Search Console ZAVRŠEN** (verifikovan, sitemap predat, sve stranice zatražene za indeksiranje) — vidi punu sekciju gore. Nema više radnji potrebnih. Ako se ikad doda NOVA stranica na sajt, samo proveri da je uključena u `src/app/sitemap.ts` (Google će je sam pokupiti preko već predatog sitemap-a, ne treba ponovo submit-ovati).
