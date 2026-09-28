@@ -15,7 +15,7 @@ export const services = [
     title: "E-Commerce",
     description:
       "Onlajn prodavnice jednostavne za upravljanje i napravljene da prodaju, od stranica proizvoda do plaćanja.",
-    image: "/projects/matiola.jpg",
+    image: "/projects/dajpeticu.jpg",
   },
   {
     title: "Performance & SEO",
