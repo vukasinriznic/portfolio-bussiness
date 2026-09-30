@@ -47,18 +47,24 @@ body {
 }
 
 /* Diagonal light sweep across a solid button surface, inspired by the
-   "connection" text shimmer on ancora-ai.vercel.app: same 6s cycle where
-   the sweep covers the first ~28% (fast pass) then holds still for the
-   rest (long pause) before repeating. Applied to the button itself
-   (not the text) since our labels are already white-on-dark, where a
-   text-fill shimmer wouldn't read as it does on Ancora's colored text. */
+   "connection" text shimmer on ancora-ai.vercel.app. Applied to the
+   button itself (not the text) since our labels are already
+   white-on-dark, where a text-fill shimmer wouldn't read as it does on
+   Ancora's colored text.
+   5s cycle, quick flash in the first 16% then a pause before repeating.
+   translateX values are intentionally overshot (well past +/-100%): CSS
+   `transform: translateX(%)` is relative to the pseudo-element's OWN
+   width (30% of the button here), not the button's width, so reaching
+   +100% of the BUTTON's width needs translateX(~333%) — undershooting
+   this was the earlier bug where the band got stuck partway across the
+   button for the whole pause instead of fully exiting. */
 @keyframes btn-shine-sweep {
   0% {
-    transform: translateX(-150%) skewX(-20deg);
+    transform: translateX(-200%) skewX(-20deg);
   }
-  28%,
+  16%,
   100% {
-    transform: translateX(150%) skewX(-20deg);
+    transform: translateX(400%) skewX(-20deg);
   }
 }
 
@@ -70,18 +76,19 @@ body {
 .btn-shine::after {
   content: "";
   position: absolute;
-  top: -20%;
-  bottom: -20%;
+  top: -35%;
+  bottom: -35%;
   left: 0;
-  width: 35%;
+  width: 30%;
   background: linear-gradient(
     110deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0.55) 50%,
     transparent 100%
   );
-  transform: translateX(-150%) skewX(-20deg);
-  animation: btn-shine-sweep 6s linear infinite;
+  filter: blur(5px);
+  transform: translateX(-200%) skewX(-20deg);
+  animation: btn-shine-sweep 5s linear infinite;
   pointer-events: none;
 }
 
