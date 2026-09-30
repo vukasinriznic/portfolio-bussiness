@@ -45,3 +45,49 @@ body {
 .badge-dot-pulse {
   animation: badge-dot-pulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
+
+/* Diagonal light sweep across a solid button surface, inspired by the
+   "connection" text shimmer on ancora-ai.vercel.app: same 6s cycle where
+   the sweep covers the first ~28% (fast pass) then holds still for the
+   rest (long pause) before repeating. Applied to the button itself
+   (not the text) since our labels are already white-on-dark, where a
+   text-fill shimmer wouldn't read as it does on Ancora's colored text. */
+@keyframes btn-shine-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  28%,
+  100% {
+    transform: translateX(150%) skewX(-20deg);
+  }
+}
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-150%) skewX(-20deg);
+  animation: btn-shine-sweep 6s linear infinite;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after {
+    animation: none;
+    display: none;
+  }
+}
