@@ -9,7 +9,7 @@ import { Logo } from "./Logo";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const paragraphWords =
-  "Backend developer building REST APIs, databases and web applications from first idea to production. Co-founder of two live products with real users.".split(
+  "I build backends in Python, Java and Node.js, with FastAPI, PostgreSQL and clean APIs. From a live store with 100+ customers to an AI app with real-time streaming.".split(
     " ",
   );
 
