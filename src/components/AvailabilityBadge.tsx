@@ -1,8 +1,10 @@
 export function AvailabilityBadge() {
   return (
-    <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-white/60 px-[10px] py-[6px] text-[13px] font-medium tracking-wide text-foreground shadow-sm backdrop-blur-sm sm:px-5 sm:py-2.5 sm:text-sm">
+    <div className="inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-border bg-white/60 px-[10px] py-[6px] text-[13px] font-medium tracking-wide text-foreground shadow-sm backdrop-blur-sm sm:px-5 sm:py-2.5 sm:text-sm">
       <span className="badge-dot-pulse h-2.5 w-2.5 rounded-full bg-emerald-500" />
-      Open to work
+      <span>
+        Open to work<span className="hidden min-[360px]:inline"> · Belgrade</span>
+      </span>
     </div>
   );
 }
