@@ -19,9 +19,9 @@ const inter = Inter({
   weight: ["400", "500", "600"],
 });
 
-const title = "Vukašin Riznić | Web Developer";
+const title = "Vukašin Riznić | Backend Developer";
 const description =
-  "Web developer koji dizajnira i razvija brze, pristupačne sajtove i web aplikacije, izrađene da traju.";
+  "Backend-focused software engineer building REST APIs, databases and web applications. FastAPI, Node.js, PostgreSQL.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "Vukašin Riznić",
     images: [{ url: "/images/vukasin_hero.png", width: 1254, height: 1254 }],
-    locale: "sr_RS",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
@@ -51,7 +51,7 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Vukašin Riznić",
-  jobTitle: "Web Developer",
+  jobTitle: "Backend Developer",
   url: SITE_URL,
   image: `${SITE_URL}/images/vukasin_hero.png`,
   sameAs: [
@@ -70,7 +70,7 @@ const personJsonLd = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="sr"
+      lang="en"
       className={`${syne.variable} ${inter.variable} h-full antialiased`}
     >
       <body

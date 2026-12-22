@@ -10,9 +10,9 @@ import { RevealItem } from "@/components/motion/RevealItem";
 import { LoadGroup } from "@/components/motion/LoadGroup";
 
 export const metadata: Metadata = {
-  title: "Kontakt | Vukašin Riznić",
+  title: "Contact | Vukašin Riznić",
   description:
-    "Pošaljite detalje o vašem projektu i Vukašin Riznić će vam odgovoriti u roku od 24h.",
+    "Get in touch with Vukašin Riznić about a backend role or project. Replies within 24 hours.",
   alternates: {
     canonical: "/kontakt",
   },
@@ -42,7 +42,7 @@ export default function KontaktPage() {
               size={16}
               className="transition-transform group-hover:-translate-x-0.5"
             />
-            Nazad
+            Back
           </Link>
         </RevealItem>
         <RevealItem>
@@ -53,10 +53,10 @@ export default function KontaktPage() {
       <div className="relative mx-auto w-full max-w-3xl px-5 pb-16 pt-8 sm:px-10 sm:pb-24">
         <Reveal>
           <h1 className="font-sans text-[32px] font-extrabold uppercase leading-tight tracking-tight text-foreground sm:text-[56px]">
-            Hajde da diskutujemo o vašem projektu
+            Let's talk
           </h1>
           <p className="mt-1 text-[16px] leading-relaxed text-[#525252] sm:text-[20px]">
-            Recite mi više o projektu, brzo odgovaram.
+            Tell me about the role or the team. I usually reply within 24 hours.
           </p>
         </Reveal>
 

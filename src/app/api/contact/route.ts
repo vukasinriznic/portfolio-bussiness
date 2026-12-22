@@ -26,25 +26,24 @@ function isRateLimited(ip: string) {
 
 export async function POST(request: Request) {
   const body = await request.json();
-  const { name, email, budget, description, urgency, company, startedAt } = body as {
+  const { name, email, organization, message, website, startedAt } = body as {
     name?: string;
     email?: string;
-    budget?: string;
-    description?: string;
-    urgency?: string;
-    company?: string;
+    organization?: string;
+    message?: string;
+    website?: string;
     startedAt?: number;
   };
 
-  if (!name || !email || !description) {
+  if (!name || !email || !message) {
     return NextResponse.json(
-      { error: "Ime, email i opis projekta su obavezni." },
+      { error: "Name, email and message are required." },
       { status: 400 },
     );
   }
 
   // Honeypot: real visitors never see or fill this field.
-  if (company) {
+  if (website) {
     return NextResponse.json({ ok: true });
   }
 
@@ -56,7 +55,7 @@ export async function POST(request: Request) {
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
   if (isRateLimited(ip)) {
     return NextResponse.json(
-      { error: "Previše poslatih poruka. Pokušajte ponovo za nekoliko minuta." },
+      { error: "Too many messages sent. Please try again in a few minutes." },
       { status: 429 },
     );
   }
@@ -65,27 +64,26 @@ export async function POST(request: Request) {
 
   try {
     const { error } = await resend.emails.send({
-      from: "Portfolio kontakt <onboarding@resend.dev>",
+      from: "Portfolio contact <onboarding@resend.dev>",
       to: TO_EMAIL,
       replyTo: email,
-      subject: `Novi upit sa sajta — ${name}`,
+      subject: `New message from your portfolio: ${name}`,
       text: [
-        `Ime i prezime: ${name}`,
+        `Name: ${name}`,
         `Email: ${email}`,
-        `Budžet: ${budget || "nije naveden"}`,
-        `Hitnost: ${urgency || "nije navedena"}`,
+        `Company: ${organization || "not provided"}`,
         "",
-        "Opis projekta:",
-        description,
+        "Message:",
+        message,
       ].join("\n"),
     });
 
     if (error) {
-      return NextResponse.json({ error: "Slanje nije uspelo." }, { status: 502 });
+      return NextResponse.json({ error: "Sending failed." }, { status: 502 });
     }
 
     return NextResponse.json({ ok: true });
   } catch {
-    return NextResponse.json({ error: "Slanje nije uspelo." }, { status: 500 });
+    return NextResponse.json({ error: "Sending failed." }, { status: 500 });
   }
 }

@@ -8,34 +8,10 @@ import { Logo } from "./Logo";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const paragraphWords = [
-  "Kao",
-  "web",
-  "developer,",
-  "gradim",
-  "sajtove",
-  "i",
-  "web",
-  "aplikacije",
-  "kod",
-  "kojih",
-  "dizajn",
-  "i",
-  "funkcionalnost",
-  "rade",
-  "zajedno,",
-  "uz",
-  "pažnju",
-  "na",
-  "svaki",
-  "detalj",
-  "od",
-  "prve",
-  "ideje",
-  "do",
-  "gotovog",
-  "proizvoda.",
-];
+const paragraphWords =
+  "Backend developer building REST APIs, databases and web applications from first idea to production. Co-founder of two live products with real users.".split(
+    " ",
+  );
 
 export function About() {
   const sectionRef = useRef<HTMLDivElement>(null);

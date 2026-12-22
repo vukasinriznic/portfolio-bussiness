@@ -1,14 +1,16 @@
+export const CV_PATH = "/Vukasin_Riznic_CV.pdf";
+
 export const navLinks = [
-  { label: "Projekti", href: "#work" },
-  { label: "Usluge", href: "#services" },
-  { label: "O meni", href: "#about" },
-  { label: "Kontakt", href: "#contact" },
+  { label: "Projects", href: "#work" },
+  { label: "Stack", href: "#services" },
+  { label: "About", href: "#about" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const socialLinks = [
-  { label: "Afera Digital", href: "https://www.instagram.com/afera.digital/", icon: "instagram" },
+  { label: "Download CV", href: CV_PATH, icon: "download" },
   {
-    label: "Telefon",
+    label: "Phone",
     href: "tel:+381655339481",
     icon: "phone",
   },

@@ -10,13 +10,13 @@ export function Work() {
       id="work"
       className="relative w-full overflow-hidden bg-surface pb-[64px] pt-[96px] sm:pb-[100px] sm:pt-[180px]"
     >
-      <SectionLabel text="Projekti" />
+      <SectionLabel text="Projects" />
 
       <div className="relative mx-auto max-w-[1044px] px-5 sm:px-10">
         <Reveal className="mb-10 text-center sm:mb-12">
           <h2>
             <span className="font-sans inline-block text-[32px] font-semibold uppercase tracking-tight text-foreground sm:text-[56px]">
-              /Moji projekti
+              /Selected projects
             </span>
           </h2>
         </Reveal>
@@ -34,7 +34,7 @@ export function Work() {
             href="/projekti"
             className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-[15px] font-semibold text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:text-base"
           >
-            Pogledaj sve projekte
+            View all projects
             <Image
               src="/top-right.png"
               alt=""

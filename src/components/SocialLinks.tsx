@@ -3,7 +3,7 @@
 import { useState, type MouseEvent, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { Home, Phone } from "lucide-react";
+import { Download, Home, Phone } from "lucide-react";
 import {
   GithubIcon,
   InstagramIcon,
@@ -12,6 +12,7 @@ import {
 import { socialLinks } from "@/lib/links";
 
 const icons = {
+  download: Download,
   home: Home,
   phone: Phone,
   instagram: InstagramIcon,
@@ -22,6 +23,7 @@ const icons = {
 function SocialLinkItem({ social }: { social: (typeof socialLinks)[number] }) {
   const Icon = icons[social.icon as keyof typeof icons];
   const isPhone = social.icon === "phone";
+  const isCv = social.icon === "download";
   const [qrOpen, setQrOpen] = useState(false);
 
   const canHover = () =>
@@ -40,8 +42,9 @@ function SocialLinkItem({ social }: { social: (typeof socialLinks)[number] }) {
     <div className="relative">
       <a
         href={social.href}
-        target={isPhone ? undefined : "_blank"}
-        rel={isPhone ? undefined : "noopener noreferrer"}
+        target={isPhone || isCv ? undefined : "_blank"}
+        rel={isPhone || isCv ? undefined : "noopener noreferrer"}
+        download={isCv ? "Vukasin_Riznic_CV.pdf" : undefined}
         onClick={handleClick}
         onMouseEnter={() => isPhone && canHover() && setQrOpen(true)}
         onMouseLeave={() => isPhone && canHover() && setQrOpen(false)}
@@ -50,13 +53,7 @@ function SocialLinkItem({ social }: { social: (typeof socialLinks)[number] }) {
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-ghost">
           <Icon size={13} strokeWidth={2} />
         </span>
-        {social.label === "Afera Digital" ? (
-          <span>
-            Afera<span className="hidden min-[372px]:inline"> Digital</span>
-          </span>
-        ) : (
-          social.label
-        )}
+        {social.label}
       </a>
 
       {isPhone && (
@@ -71,13 +68,13 @@ function SocialLinkItem({ social }: { social: (typeof socialLinks)[number] }) {
             >
               <Image
                 src="/qr-phone.png"
-                alt="QR kod za poziv"
+                alt="QR code to call"
                 width={140}
                 height={140}
                 className="mx-auto h-[140px] w-[140px]"
               />
               <p className="mt-2 text-xs font-medium text-muted">
-                Skenirajte da pozovete
+                Scan to call
               </p>
               <p className="text-xs font-semibold text-foreground">
                 +381 65 5339481

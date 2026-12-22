@@ -2,20 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 
-const budgetOptions = [
-  { value: "300-800", label: "€300 – €800" },
-  { value: "800-2000", label: "€800 – €2000" },
-  { value: "2000+", label: "€2000+" },
-  { value: "unsure", label: "Nisam još siguran/na" },
-];
-
-const urgencyOptions = [
-  { value: "hitno", label: "Hitno" },
-  { value: "par-nedelja", label: "Par nedelja" },
-  { value: "mesec-dana", label: "Mesec dana" },
-  { value: "fleksibilan", label: "Fleksibilan rok" },
-];
-
 type Status = "idle" | "sending" | "success" | "error";
 
 const inputClass =
@@ -23,53 +9,12 @@ const inputClass =
 
 const labelClass = "mb-2 block text-[14px] sm:text-[16px] font-medium text-foreground";
 
-function PillGroup({
-  options,
-  selected,
-  onSelect,
-}: {
-  options: { value: string; label: string }[];
-  selected: string | null;
-  onSelect: (value: string) => void;
-}) {
-  return (
-    <div className="flex flex-wrap gap-3">
-      {options.map((option) => {
-        const isSelected = selected === option.value;
-        return (
-          <button
-            key={option.value}
-            type="button"
-            onClick={() => onSelect(option.value)}
-            className={`rounded-full border px-4 py-2 text-[14px] sm:text-[16px] font-medium transition-all hover:-translate-y-0.5 hover:shadow-md ${
-              isSelected
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-white text-foreground"
-            }`}
-          >
-            {option.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
-  const [budget, setBudget] = useState<string | null>(null);
-  const [urgency, setUrgency] = useState<string | null>(null);
-  const [showValidation, setShowValidation] = useState(false);
   const [startedAt] = useState(() => Date.now());
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    if (!budget || !urgency) {
-      setShowValidation(true);
-      return;
-    }
-    setShowValidation(false);
     setStatus("sending");
 
     const form = e.currentTarget;
@@ -77,10 +22,9 @@ export function ContactForm() {
     const payload = {
       name: formData.get("name"),
       email: formData.get("email"),
-      budget: budgetOptions.find((o) => o.value === budget)?.label,
-      urgency: urgencyOptions.find((o) => o.value === urgency)?.label,
-      description: formData.get("description"),
-      company: formData.get("company"),
+      organization: formData.get("organization"),
+      message: formData.get("message"),
+      website: formData.get("website"),
       startedAt,
     };
 
@@ -95,8 +39,6 @@ export function ContactForm() {
 
       setStatus("success");
       form.reset();
-      setBudget(null);
-      setUrgency(null);
     } catch {
       setStatus("error");
     }
@@ -105,9 +47,9 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div className="rounded-md border border-[#525252] bg-white p-8 text-left shadow-sm sm:p-10">
-        <p className="text-[14px] sm:text-[16px] font-semibold text-foreground">Poruka je poslata!</p>
+        <p className="text-[14px] sm:text-[16px] font-semibold text-foreground">Message sent!</p>
         <p className="mt-2 text-[14px] sm:text-[16px] text-[#525252]">
-          Hvala vam, javiću vam se u roku od 24h.
+          Thank you, I will get back to you within 24 hours.
         </p>
       </div>
     );
@@ -120,7 +62,7 @@ export function ContactForm() {
     >
       <input
         type="text"
-        name="company"
+        name="website"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
@@ -130,14 +72,14 @@ export function ContactForm() {
       <div className="flex flex-col gap-6">
         <div>
           <label htmlFor="name" className={labelClass}>
-            Ime i prezime
+            Full name
           </label>
           <input
             id="name"
             name="name"
             type="text"
             required
-            placeholder="Novak Đoković"
+            placeholder="Jane Doe"
             className={inputClass}
           />
         </div>
@@ -151,31 +93,34 @@ export function ContactForm() {
             name="email"
             type="email"
             required
-            placeholder="novak@gmail.com"
+            placeholder="jane@company.com"
             className={inputClass}
           />
         </div>
 
         <div>
-          <span className={labelClass}>Budžet</span>
-          <PillGroup options={budgetOptions} selected={budget} onSelect={setBudget} />
+          <label htmlFor="organization" className={labelClass}>
+            Company <span className="font-normal text-[#a2a2a2]">(optional)</span>
+          </label>
+          <input
+            id="organization"
+            name="organization"
+            type="text"
+            placeholder="Company name"
+            className={inputClass}
+          />
         </div>
 
         <div>
-          <span className={labelClass}>Hitnost</span>
-          <PillGroup options={urgencyOptions} selected={urgency} onSelect={setUrgency} />
-        </div>
-
-        <div>
-          <label htmlFor="description" className={labelClass}>
-            Kratak opis projekta
+          <label htmlFor="message" className={labelClass}>
+            Message
           </label>
           <textarea
-            id="description"
-            name="description"
+            id="message"
+            name="message"
             required
             rows={5}
-            placeholder="Recite mi nešto više o projektu..."
+            placeholder="Tell me about the role, the team or the project..."
             className={`${inputClass} resize-none`}
           />
         </div>
@@ -187,18 +132,12 @@ export function ContactForm() {
           disabled={status === "sending"}
           className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3 text-[14px] sm:text-[16px] font-normal text-background transition-all hover:-translate-y-0.5 hover:bg-foreground/85 hover:shadow-md disabled:pointer-events-none disabled:opacity-60 sm:w-auto"
         >
-          {status === "sending" ? "Šaljem..." : "Pošaljite poruku"}
+          {status === "sending" ? "Sending..." : "Send message"}
         </button>
-
-        {showValidation && (
-          <p className="text-sm font-medium text-red-500">
-            Izaberite budžet i hitnost pre slanja.
-          </p>
-        )}
 
         {status === "error" && (
           <p className="text-sm font-medium text-red-500">
-            Nešto nije u redu, pokušajte ponovo ili mi pišite direktno na{" "}
+            Something went wrong, please try again or email me directly at{" "}
             <a href="mailto:vukasin.afera@gmail.com" className="underline">
               vukasin.afera@gmail.com
             </a>
@@ -207,7 +146,7 @@ export function ContactForm() {
         )}
 
         <p className="text-left text-xs text-[#a2a2a2]">
-          Nema pritiska, tu sam da pomognem.
+          Looking forward to hearing from you.
         </p>
       </div>
     </form>

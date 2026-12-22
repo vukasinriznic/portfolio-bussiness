@@ -23,7 +23,7 @@ export function Services() {
       <div aria-hidden className="invisible absolute h-0 w-0 overflow-hidden">
         {services.map((service) => (
           <Image
-            key={service.image}
+            key={service.title}
             src={service.image}
             alt=""
             width={288}
@@ -35,7 +35,7 @@ export function Services() {
         ))}
       </div>
 
-      <SectionLabel text="Usluge" />
+      <SectionLabel text="Stack" />
 
       <div
         style={{ maxWidth: "var(--name-width, 80rem)" }}
@@ -44,7 +44,7 @@ export function Services() {
         <Reveal className="mb-10 text-center sm:mb-12">
           <h2>
             <span className="font-sans inline-block text-[32px] font-semibold uppercase tracking-tight text-foreground sm:text-[56px]">
-              /Usluge
+              /Stack
             </span>
           </h2>
         </Reveal>

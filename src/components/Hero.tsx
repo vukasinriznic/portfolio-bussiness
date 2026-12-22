@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
-import { Home, Phone } from "lucide-react";
+import { Download, Home, Phone } from "lucide-react";
 import { ProfilePhoto } from "@/components/ProfilePhoto";
 import { SocialLinks } from "@/components/SocialLinks";
 import {
@@ -39,6 +39,7 @@ const itemText = {
 } as const;
 
 const mobileSocialIcons = {
+  download: Download,
   home: Home,
   phone: Phone,
   instagram: InstagramIcon,
@@ -47,8 +48,8 @@ const mobileSocialIcons = {
 };
 
 const mobileSocialPosition: Record<string, string> = {
-  "Afera Digital": "left-4 top-[18%]",
-  Telefon: "left-2 top-[54%]",
+  "Download CV": "left-4 top-[18%]",
+  Phone: "left-2 top-[54%]",
   LinkedIn: "right-4 top-[26%]",
   GitHub: "right-2 top-[58%]",
 };
@@ -91,12 +92,14 @@ export function Hero({ photoSrc }: { photoSrc: string | null }) {
           {socialLinks.map((social) => {
             const Icon = mobileSocialIcons[social.icon as keyof typeof mobileSocialIcons];
             const isPhone = social.icon === "phone";
+            const isCv = social.icon === "download";
             return (
               <a
                 key={social.label}
                 href={social.href}
-                target={isPhone ? undefined : "_blank"}
-                rel={isPhone ? undefined : "noopener noreferrer"}
+                target={isPhone || isCv ? undefined : "_blank"}
+                rel={isPhone || isCv ? undefined : "noopener noreferrer"}
+                download={isCv ? "Vukasin_Riznic_CV.pdf" : undefined}
                 className={`absolute z-10 flex items-center gap-[7px] rounded-full bg-white/80 px-[10px] py-2 text-[12px] font-medium text-foreground shadow-[0_2px_12px_rgba(0,0,0,0.1)] backdrop-blur-md ${mobileSocialPosition[social.label]}`}
               >
                 <Icon size={15} strokeWidth={2} />
@@ -128,12 +131,12 @@ export function Hero({ photoSrc }: { photoSrc: string | null }) {
             variants={item}
             className="font-display inline-block origin-bottom scale-y-[1.3] text-[20px] font-extrabold leading-tight tracking-tight text-foreground -mt-7"
           >
-            Web developer
+            Backend developer
           </motion.h2>
 
           <motion.p variants={item} className="-mt-5 max-w-[26rem] text-[14px] leading-relaxed text-[#525252]">
-            Dizajniram i razvijam brze, pristupačne sajtove i web aplikacije
-            koje su jednostavne za korišćenje i napravljene da traju.
+            Backend-focused software engineer. I build REST APIs, databases and
+            web applications that run in production.
           </motion.p>
 
           <motion.div variants={item} className="mt-2 w-full max-w-[280px]">
@@ -141,7 +144,7 @@ export function Hero({ photoSrc }: { photoSrc: string | null }) {
               href="/kontakt"
               className="btn-shine group relative flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-foreground px-6 py-[14px] text-[15px] font-normal text-background shadow-[0_4px_5px_rgba(0,0,0,0.2)] transition-all hover:-translate-y-0.5 hover:bg-foreground/85 hover:shadow-md"
             >
-              Započnimo saradnju
+              Get in touch
               <Image
                 src="/top-right.png"
                 alt=""
@@ -199,17 +202,17 @@ export function Hero({ photoSrc }: { photoSrc: string | null }) {
           className="pointer-events-none absolute inset-x-0 bottom-16 z-20 mx-auto flex flex-col items-start px-10"
         >
           <h2 className="font-display pointer-events-auto inline-block origin-bottom scale-y-[1.3] whitespace-nowrap text-xl font-extrabold leading-tight tracking-tight text-foreground">
-            Web developer
+            Backend developer
           </h2>
           <p className="pointer-events-auto mt-2 max-w-[26rem] text-base leading-relaxed text-[#525252]">
-            Dizajniram i razvijam brze, pristupačne sajtove i web aplikacije
-            koje su jednostavne za korišćenje i napravljene da traju.
+            Backend-focused software engineer. I build REST APIs, databases and
+            web applications that run in production.
           </p>
           <a
             href="/kontakt"
             className="btn-shine group relative pointer-events-auto mt-4 inline-flex items-center gap-2 overflow-hidden rounded-full bg-foreground px-6 py-3 text-base font-normal text-background transition-all hover:-translate-y-0.5 hover:bg-foreground/85 hover:shadow-md"
           >
-            Započnimo saradnju
+            Get in touch
             <Image
               src="/top-right.png"
               alt=""

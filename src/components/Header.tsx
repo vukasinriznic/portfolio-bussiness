@@ -10,8 +10,8 @@ import { getLenis } from "@/lib/lenis";
 import { projects, services } from "@/lib/data";
 
 const navCounts: Record<string, number> = {
-  Projekti: projects.length,
-  Usluge: services.length,
+  Projects: projects.length,
+  Stack: services.length,
 };
 
 const HEADER_HEIGHT = 64;
@@ -88,7 +88,7 @@ export function Header() {
           href="/kontakt"
           className="btn-shine group relative hidden items-center gap-2 overflow-hidden rounded-full bg-foreground px-6 py-3 text-base font-normal text-background transition-all hover:-translate-y-0.5 hover:bg-foreground/85 hover:shadow-md md:inline-flex"
         >
-          Pišite mi
+          Contact me
           <Image
             src="/top-right.png"
             alt=""
@@ -101,7 +101,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          aria-label="Otvori/zatvori meni"
+          aria-label="Toggle menu"
           className="relative flex h-11 w-11 flex-col items-end justify-center gap-[5px] md:hidden"
         >
           <motion.span

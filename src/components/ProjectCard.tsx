@@ -35,9 +35,14 @@ export function ProjectCard({
       </div>
 
       <div className="flex flex-col gap-4 px-[14px] pt-[28px] pb-[32px] lg:px-[16px] lg:pt-[32px] lg:pb-[36px]">
-        <h3 className="line-clamp-2 text-[18px] font-medium text-foreground sm:text-[24px]">
-          {project.title}
-        </h3>
+        <div className="flex flex-col gap-2">
+          <h3 className="line-clamp-2 text-[18px] font-medium text-foreground sm:text-[24px]">
+            {project.title}
+          </h3>
+          <p className="text-[14px] leading-relaxed text-[#525252] sm:text-base">
+            {project.description}
+          </p>
+        </div>
         <div className="flex flex-wrap gap-3">
           {project.tags.map((tag) => (
             <span

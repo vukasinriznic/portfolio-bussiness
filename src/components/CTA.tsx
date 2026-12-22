@@ -21,18 +21,18 @@ export function CTA() {
 
       <RevealGroup className="relative flex w-full flex-1 flex-col items-center justify-center gap-6 px-5 text-center sm:px-10">
         <RevealItem>
-          <AvailabilityBadge fullTextOnMobile />
+          <AvailabilityBadge />
         </RevealItem>
 
         <RevealItem className="flex flex-col items-center gap-1">
           <h2 className="font-sans text-[28px] font-extrabold uppercase leading-tight tracking-tight text-foreground sm:whitespace-nowrap sm:text-[42px] lg:text-[64px]">
-            Treba vam web sajt?
+            Got an open role?
           </h2>
 
           <p className="max-w-xl text-[14px] leading-relaxed text-[#525252] sm:text-[20px]">
-            Bilo da vam treba nov sajt, redizajn postojećeg ili samo imate
-            ideju koju želite da razvijemo zajedno, tu sam da pomognem da ona
-            zaživi.
+            I am looking for a backend role in a structured engineering team.
+            If that sounds like a fit, send me a message or take a look at my
+            CV.
           </p>
         </RevealItem>
 
@@ -41,7 +41,7 @@ export function CTA() {
             href="/kontakt"
             className="btn-shine group relative mt-4 inline-flex items-center gap-2 overflow-hidden rounded-full bg-foreground px-7 py-3 text-[15px] font-normal text-background transition-all hover:-translate-y-0.5 hover:bg-foreground/85 hover:shadow-md sm:text-base"
           >
-            Započnimo saradnju
+            Get in touch
             <Image
               src="/top-right.png"
               alt=""
