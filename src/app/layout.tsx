@@ -75,7 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col cursor-none bg-background text-foreground"
+        className="min-h-screen flex flex-col cursor-none bg-background text-foreground"
       >
         <script
           type="application/ld+json"
