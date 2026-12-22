@@ -53,8 +53,8 @@ export const projects: {
   {
     title: "TahoService",
     description:
-      "Role-based tachograph servicing app with Client, Technician and Admin dashboards, bookings and automated PDF certificates.",
-    tags: ["Laravel", "MySQL", "PHP"],
+      "Role-based tachograph servicing app with Client, Technician and Admin dashboards, bookings, diagnostics, repair records and parts inventory.",
+    tags: ["Laravel", "PostgreSQL", "PHP"],
     image: "/projects/tahoservice.jpg",
     url: "https://tahoservice.onrender.com/login",
     repo: "https://github.com/vukasinriznic/tahoservice",
