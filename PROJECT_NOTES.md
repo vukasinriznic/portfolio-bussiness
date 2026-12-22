@@ -524,6 +524,9 @@ Korisnik šalje ovaj sajt uz CV (`C:\CV PROJECTS\CV\CV 1.9 BACK\Vukašin_Riznić
 - `AvailabilityBadge` više nema `fullTextOnMobile` prop (uvek "Open to work").
 - About tekst (kratak zbog GSAP word-by-word animacije): "Backend developer building REST APIs, databases and web applications from first idea to production. Co-founder of two live products with real users." (`paragraphWords` je sad `.split(" ")` stringa).
 - **Pravilo ostaje:** bez em-dash (—) u tekstu koji se prikazuje na sajtu.
+- **GitHub "Code" dugme na karticama (2026-12-22):** `ProjectCard` više NIJE ceo `<a>`. Sad je `div.group.relative` sa "stretched link" overlay-em (`<a class="absolute inset-0 z-10" aria-label="X, open live site">`) koji vodi na live sajt, a "Code" pill (`relative z-20`) vodi na GitHub, tako da linkovi nisu ugnježdeni (nevalidan HTML). `projects` stavke imaju obavezno `repo` polje. Provereno: `elementFromPoint` na dugmetu vraća GitHub link, na slici live link.
+- **OG slika:** `public/images/og.jpg` (1200x630, ime + "Backend Developer" + stack + fotka), povezana u `layout.tsx` (openGraph + twitter). Napravljena iz HTML-a (Syne + Inter) renderovanog headless Chrome-om (`chrome --headless=new --window-size=1200,630 --virtual-time-budget=12000 --screenshot`), pa `sharp` -> JPEG. **LinkedIn/Slack keširaju preview:** posle deploy-a treba "Post Inspector" (linkedin.com/post-inspector) da se osveži.
+- **Beli prostor ispod kratkih stranica (npr. kontakt posle slanja):** uzrok je `lenis.css` (`html.lenis, html.lenis body { height: auto }`) pa `min-h-full` na `<body>` ne radi. Fix: `min-h-screen` na body u `layout.tsx`.
 - Ideje koje NISU urađene: link na GitHub repo po projektu (zahteva stretched-link pattern jer je `ProjectCard` ceo `<a>`), SR/EN prekidač, preimenovanje slug-ova uz redirekte, link na FastAPI `/docs` Ancore ako je javan.
 
 ## Nerešeno/napomene za oprez

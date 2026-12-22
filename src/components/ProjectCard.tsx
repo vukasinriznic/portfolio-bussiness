@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GithubIcon } from "@/components/icons/social-icons";
 import type { projects } from "@/lib/data";
 
 export function ProjectCard({
@@ -9,12 +10,17 @@ export function ProjectCard({
   sizes?: string;
 }) {
   return (
-    <a
-      href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group block cursor-pointer overflow-hidden bg-white p-[2px] transition-shadow hover:shadow-md"
-    >
+    <div className="group relative block cursor-pointer overflow-hidden bg-white p-[2px] transition-shadow hover:shadow-md">
+      {/* Stretched link: the whole card opens the live site, while the GitHub
+          link below sits above it (z-20) so the two links never nest. */}
+      <a
+        href={project.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${project.title}, open live site`}
+        className="absolute inset-0 z-10"
+      />
+
       <div className="relative aspect-video w-full overflow-hidden bg-ghost">
         <Image
           src={project.image}
@@ -36,9 +42,21 @@ export function ProjectCard({
 
       <div className="flex flex-col gap-4 px-[14px] pt-[28px] pb-[32px] lg:px-[16px] lg:pt-[32px] lg:pb-[36px]">
         <div className="flex flex-col gap-2">
-          <h3 className="line-clamp-2 text-[18px] font-medium text-foreground sm:text-[24px]">
-            {project.title}
-          </h3>
+          <div className="flex items-start justify-between gap-3">
+            <h3 className="line-clamp-2 text-[18px] font-medium text-foreground sm:text-[24px]">
+              {project.title}
+            </h3>
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title} source code on GitHub`}
+              className="relative z-20 inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#262626] transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:text-[15px]"
+            >
+              <GithubIcon size={15} />
+              Code
+            </a>
+          </div>
           <p className="text-[14px] leading-relaxed text-[#525252] sm:text-base">
             {project.description}
           </p>
@@ -54,6 +72,6 @@ export function ProjectCard({
           ))}
         </div>
       </div>
-    </a>
+    </div>
   );
 }

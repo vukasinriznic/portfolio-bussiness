@@ -35,7 +35,14 @@ export const metadata: Metadata = {
     description,
     url: SITE_URL,
     siteName: "Vukašin Riznić",
-    images: [{ url: "/images/vukasin_hero.png", width: 1254, height: 1254 }],
+    images: [
+      {
+        url: "/images/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Vukašin Riznić, Backend Developer",
+      },
+    ],
     locale: "en_US",
     type: "website",
   },
@@ -43,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/vukasin_hero.png"],
+    images: ["/images/og.jpg"],
   },
 };
 

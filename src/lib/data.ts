@@ -37,6 +37,7 @@ export const projects: {
   tags: string[];
   image: string;
   url: string;
+  repo: string;
   featured?: boolean;
 }[] = [
   {
@@ -46,6 +47,7 @@ export const projects: {
     tags: ["FastAPI", "PostgreSQL", "React"],
     image: "/projects/ancora.png",
     url: "https://ancora-ai.vercel.app",
+    repo: "https://github.com/vukasinriznic/ancora",
     featured: true,
   },
   {
@@ -55,6 +57,7 @@ export const projects: {
     tags: ["Laravel", "MySQL", "PHP"],
     image: "/projects/tahoservice.jpg",
     url: "https://tahoservice.onrender.com/login",
+    repo: "https://github.com/vukasinriznic/tahoservice",
     featured: true,
   },
   {
@@ -64,6 +67,7 @@ export const projects: {
     tags: ["Next.js", "Supabase", "TypeScript"],
     image: "/projects/dajpeticu.jpg",
     url: "https://www.dajpeticu.shop",
+    repo: "https://github.com/vukasinriznic/dajpeticu",
     featured: true,
   },
   {
@@ -73,6 +77,7 @@ export const projects: {
     tags: ["Node.js", "PostgreSQL", "Prisma"],
     image: "/projects/mealmuse.jpg",
     url: "https://mealmuserecipe.vercel.app/login",
+    repo: "https://github.com/vukasinriznic/mealmuse",
     featured: true,
   },
   {
@@ -81,5 +86,6 @@ export const projects: {
     tags: ["Next.js", "E-Commerce"],
     image: "/projects/matiola.jpg",
     url: "https://matiola-flowershop.vercel.app",
+    repo: "https://github.com/vukasinriznic/matiola_flowershop",
   },
 ];
