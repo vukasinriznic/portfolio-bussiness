@@ -574,3 +574,9 @@ Korisnik šalje ovaj sajt uz CV (`C:\CV PROJECTS\CV\CV 1.9 BACK\Vukašin_Riznić
 - Namerno izostavljeno dok se grane ne spoje i deploy-uju: Resend greška (SDK vraća `{data,error}`) i unit testovi/CI. Dodati u case study TEK posle merge-a Daj Peticu PR-a.
 - TODO: case study za Ancora, MealMuse i TahoService (materijal: njihovi CASE_STUDY.md/README na GitHub-u), pa im dodati `caseStudy` pored `repo` (oba pill-a ili samo Code, odluka).
 
+## Case study: Ancora i MealMuse (2026-12-23)
+- Dodate stranice `/projekti/ancora` i `/projekti/mealmuse` u `case-studies.ts` (izvor: njihovi CASE_STUDY.md na GitHub-u, sve tvrdnje proverene u kodu; bez detalja koji olakšavaju zloupotrebu).
+- `CaseStudy` ima opciono `repoUrl` -> dugme "View source" na stranici (Daj Peticu ga nema jer je repo privatan).
+- `ProjectCard`: kad projekat ima i `caseStudy` i `repo`, prikazuju se OBA pill-a (Case study + Code). Header kartice je `flex-wrap`, a naslov `min-w-[9rem]`, pa pill-ovi prelaze u novi red umesto da zgnječe naslov.
+- TahoService i dalje ima samo "Code" (case study nije napisan, TODO).
+

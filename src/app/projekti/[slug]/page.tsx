@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { GithubIcon } from "@/components/icons/social-icons";
 import { AvailabilityBadge } from "@/components/AvailabilityBadge";
 import { CTA } from "@/components/CTA";
 import { Reveal } from "@/components/motion/Reveal";
@@ -82,6 +83,17 @@ export default async function CaseStudyPage({
             Visit live site
             <ArrowUpRight size={16} />
           </a>
+          {study.repoUrl && (
+            <a
+              href={study.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 ml-3 inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-3 text-[15px] font-medium text-foreground shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <GithubIcon size={16} />
+              View source
+            </a>
+          )}
         </Reveal>
 
         <Reveal className="mt-10">

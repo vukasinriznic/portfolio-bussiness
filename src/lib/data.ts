@@ -80,6 +80,7 @@ export const projects: {
     image: "/projects/ancora.png",
     url: "https://ancora-ai.vercel.app",
     repo: "https://github.com/vukasinriznic/ancora",
+    caseStudy: "ancora",
     featured: true,
   },
   {
@@ -110,6 +111,7 @@ export const projects: {
     image: "/projects/mealmuse.jpg",
     url: "https://mealmuserecipe.vercel.app/login",
     repo: "https://github.com/vukasinriznic/mealmuse",
+    caseStudy: "mealmuse",
     featured: true,
   },
   {

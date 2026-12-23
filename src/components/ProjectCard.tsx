@@ -44,31 +44,34 @@ export function ProjectCard({
 
       <div className="flex flex-col gap-4 px-[14px] pt-[28px] pb-[32px] lg:px-[16px] lg:pt-[32px] lg:pb-[36px]">
         <div className="flex flex-col gap-2">
-          <div className="flex items-start justify-between gap-3">
-            <h3 className="line-clamp-2 text-[18px] font-medium text-foreground sm:text-[24px]">
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-3">
+            <h3 className="line-clamp-2 min-w-[9rem] flex-1 text-[18px] font-medium text-foreground sm:text-[24px]">
               {project.title}
             </h3>
-            {project.caseStudy ? (
-              <Link
-                href={`/projekti/${project.caseStudy}`}
-                aria-label={`${project.title} case study`}
-                className="relative z-20 inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#262626] transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:text-[15px]"
-              >
-                <FileText size={15} />
-                Case study
-              </Link>
-            ) : project.repo ? (
-              <a
-                href={project.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.title} source code on GitHub`}
-                className="relative z-20 inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#262626] transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:text-[15px]"
-              >
-                <GithubIcon size={15} />
-                Code
-              </a>
-            ) : null}
+            <div className="relative z-20 flex shrink-0 items-center gap-2">
+              {project.caseStudy && (
+                <Link
+                  href={`/projekti/${project.caseStudy}`}
+                  aria-label={`${project.title} case study`}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#262626] transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:text-[15px]"
+                >
+                  <FileText size={15} />
+                  Case study
+                </Link>
+              )}
+              {project.repo && (
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} source code on GitHub`}
+                  className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3.5 py-1.5 text-[13px] font-medium text-[#262626] transition-colors hover:border-foreground hover:bg-foreground hover:text-background sm:text-[15px]"
+                >
+                  <GithubIcon size={15} />
+                  Code
+                </a>
+              )}
+            </div>
           </div>
           <p className="text-[14px] leading-relaxed text-[#525252] sm:text-base">
             {project.description}
