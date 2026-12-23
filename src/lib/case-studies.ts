@@ -91,11 +91,25 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
+        heading: "A bug that never showed up: email errors that were swallowed",
+        paragraphs: [
+          "While documenting the project I read how the Resend SDK reports failures: it returns an error value and does not throw. My sending code was wrapped in a try/catch, so a rejected email (a bad key, an unverified domain) never reached the catch and left no trace in production logs. The order itself was always saved, but a failed email would have gone unnoticed.",
+          "The fix checks the returned error and logs the mail kind, the error name, the status and a shortened message with email addresses and keys redacted. Six of the 13 sender tests fail on the old code and pass on the new one.",
+        ],
+      },
+      {
+        heading: "Testing and CI",
+        paragraphs: [
+          "159 unit tests cover the pricing tables (with hand-written expected values taken from the price list, not derived from the code), the order validation rules and the email sender with the Resend client mocked. I checked that they catch real mistakes by deliberately breaking the code in four places (a changed price, a wrong comparison, summing the two sizes, mixing sizes in the cart) and confirming each one failed a test.",
+          "GitHub Actions runs the type check, ESLint, a production dependency audit and the build in one job, and the tests in a separate job so a red audit never hides test results. The audit also earned its keep: it flagged the framework version, which I updated and verified side by side against the old build (security headers, the order endpoint and image optimization behaved identically).",
+        ],
+      },
+      {
         heading: "What I would build next",
         bullets: [
           "An order status workflow and a small admin view, so the owner is not limited to email and a database table.",
           "A retry for failed emails, with alerting instead of relying on logs.",
-          "Automated tests around the order endpoint itself, not only the pricing and validation logic.",
+          "Automated tests around the order endpoint itself and the UI, which the current unit tests do not cover.",
         ],
       },
       {
