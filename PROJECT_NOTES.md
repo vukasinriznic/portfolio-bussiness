@@ -567,3 +567,10 @@ Korisnik šalje ovaj sajt uz CV (`C:\CV PROJECTS\CV\CV 1.9 BACK\Vukašin_Riznić
 - Naslov ima `max-width` prelaz (zatvoreno `md:max-w-full`), da se ne seče naglo.
 - Provereno: zbir visina starog i novog reda je konstantan tokom prelaza (476px), pa se stranica ispod ne trza.
 
+## Case study stranice (2026-12-23)
+- Nova ruta `/projekti/[slug]` (`src/app/projekti/[slug]/page.tsx`), `dynamicParams = false`, sadržaj u `src/lib/case-studies.ts` kao strukturisani podaci (sekcije: paragraphs, steps, decisions {chose, cost}, bullets). Svaki unos u sitemap-u (`sitemap.ts`).
+- `projects[]` u `data.ts` ima opciona polja `repo` i `caseStudy`. `ProjectCard`: ako postoji `caseStudy`, prikazuje se pill "Case study" (interni link) umesto "Code"; inače "Code" ako postoji `repo`.
+- Daj Peticu: `repo` uklonjen (repo je sada PRIVATAN), `caseStudy: "dajpeticu"`. Stranica NE sadrži slabosti koje olakšavaju zloupotrebu (nema pragova rate limita, CSP detalja, honeypot ponašanja).
+- Namerno izostavljeno dok se grane ne spoje i deploy-uju: Resend greška (SDK vraća `{data,error}`) i unit testovi/CI. Dodati u case study TEK posle merge-a Daj Peticu PR-a.
+- TODO: case study za Ancora, MealMuse i TahoService (materijal: njihovi CASE_STUDY.md/README na GitHub-u), pa im dodati `caseStudy` pored `repo` (oba pill-a ili samo Code, odluka).
+

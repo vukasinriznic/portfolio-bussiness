@@ -68,7 +68,8 @@ export const projects: {
   tags: string[];
   image: string;
   url: string;
-  repo: string;
+  repo?: string;
+  caseStudy?: string;
   featured?: boolean;
 }[] = [
   {
@@ -98,7 +99,7 @@ export const projects: {
     tags: ["Next.js", "Supabase", "TypeScript"],
     image: "/projects/dajpeticu.jpg",
     url: "https://www.dajpeticu.shop",
-    repo: "https://github.com/vukasinriznic/dajpeticu",
+    caseStudy: "dajpeticu",
     featured: true,
   },
   {
