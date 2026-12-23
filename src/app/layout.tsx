@@ -62,16 +62,10 @@ const personJsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/images/vukasin_hero.png`,
   sameAs: [
-    "https://www.instagram.com/afera.digital/",
     "https://www.instagram.com/vukasinrizniic/",
     "https://www.linkedin.com/in/vukasinriznic/",
     "https://github.com/vukasinriznic",
   ],
-  worksFor: {
-    "@type": "Organization",
-    name: "Afera Digital",
-    sameAs: "https://www.instagram.com/afera.digital/",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
