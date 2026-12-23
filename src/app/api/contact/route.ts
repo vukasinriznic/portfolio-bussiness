@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const TO_EMAIL = "riznicvukasin@gmail.com";
+// Must be the Resend account owner's address while the sender is the shared
+// onboarding@resend.dev (it can only deliver to the account owner). Switch to
+// riznicvukasin@gmail.com after verifying vukasinriznic.me in Resend and
+// sending from an address on that domain.
+const TO_EMAIL = "vukasin.afera@gmail.com";
 const MIN_FILL_TIME_MS = 2000;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 3;
