@@ -558,3 +558,12 @@ Korisnik šalje ovaj sajt uz CV (`C:\CV PROJECTS\CV\CV 1.9 BACK\Vukašin_Riznić
 - `services[]` u `data.ts` ima `stack: {label, icon}[]` umesto `image`. Logoi su u `src/components/icons/brand-icons.ts` (SVG putanje iz Simple Icons, CC0, generisane jednom, bez runtime zavisnosti); bez brand logoa (bcrypt, mail, RBAC, Spoonacular) koriste lucide ikonice (`lucideIcons` mapa u `Services.tsx`).
 - Preload skrivenih slika u Services uklonjen. Otvoren red ima `md:min-h-[210px] lg:min-h-[300px]` da 2x2 mreža uvek staje i kod kratkih opisa (Security).
 - Panel se i dalje vidi samo od `md` naviše (kao i ranije slika).
+
+## Stack accordion: glatkije animacije (2026-12-23)
+- Sve je sada CSS prelaz u istoj krivoj (500ms, `ACCORDION_EASE_CSS`), ništa se više ne mount-uje/unmount-uje: uklonjen `AnimatePresence`.
+- Visina opisa ide preko `grid-template-rows` (0fr na 1fr) umesto `height: auto` iz Motion-a. Pre toga su se mešali Motion visina, CSS `min-height` prelaz i fade slike, pa je zatvaranje starog i otvaranje novog polja "cuklo".
+- Panel sa ikonicama je uvek renderovan, fiksne visine (`md:h-[162px] lg:h-[204px]`), fade + stagger po pločicama (`transitionDelay` 150ms + 60ms po pločici).
+- Minimalna visina otvorenog reda je sada na unutrašnjem omotaču opisa (`md:min-h-[117px] lg:min-h-[148px]`), tako da ulazi u isti prelaz. Ako se menja padding ili veličina naslova, preračunaj ove dve vrednosti (cilj: red >= panel + 2x top padding).
+- Naslov ima `max-width` prelaz (zatvoreno `md:max-w-full`), da se ne seče naglo.
+- Provereno: zbir visina starog i novog reda je konstantan tokom prelaza (476px), pa se stranica ispod ne trza.
+

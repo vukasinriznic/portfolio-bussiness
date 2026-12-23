@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import Image from "next/image";
 import { Lock, MailCheck, ShieldCheck, UtensilsCrossed } from "lucide-react";
 import { brandIcons } from "@/components/icons/brand-icons";
@@ -75,7 +75,7 @@ export function Services() {
               <div
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 className={`relative cursor-pointer overflow-hidden border-b border-[#525252] last:border-b-0 transition-all ${ACCORDION_EASE_CSS} ${
-                  isOpen ? "rounded-xl bg-[#262626] md:min-h-[210px] lg:min-h-[300px]" : "bg-transparent hover:bg-[#EEEEEE]"
+                  isOpen ? "rounded-xl bg-[#262626]" : "bg-transparent hover:bg-[#EEEEEE]"
                 }`}
               >
                 <div
@@ -84,8 +84,10 @@ export function Services() {
                   }`}
                 >
                   <span
-                    className={`flex-1 font-sans text-[20px] font-medium uppercase leading-tight tracking-normal transition-colors ${ACCORDION_EASE_CSS} sm:truncate sm:text-[36px] lg:text-[64px] ${
-                      isOpen ? "text-white md:max-w-[calc(100%-325px)] lg:max-w-[calc(100%-425px)]" : "text-foreground"
+                    className={`flex-1 font-sans text-[20px] font-medium uppercase leading-tight tracking-normal transition-[color,max-width] ${ACCORDION_EASE_CSS} sm:truncate sm:text-[36px] lg:text-[64px] ${
+                      isOpen
+                        ? "text-white md:max-w-[calc(100%-325px)] lg:max-w-[calc(100%-425px)]"
+                        : "text-foreground md:max-w-full"
                     }`}
                   >
                     {service.title}
@@ -136,50 +138,51 @@ export function Services() {
                   </button>
                 </div>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={ACCORDION_TRANSITION}
-                      className="absolute right-[105px] top-6 bottom-6 hidden w-52 overflow-hidden rounded-lg bg-white/10 md:block lg:top-[48px] lg:bottom-[48px] lg:w-72"
-                    >
-                      <div className="grid h-full grid-cols-2 grid-rows-2 gap-2 p-2 lg:gap-3 lg:p-3">
-                        {service.stack.map((item, i) => (
-                          <motion.div
-                            key={item.label}
-                            initial={{ opacity: 0, scale: 0.85 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ ...ACCORDION_TRANSITION, delay: 0.12 + i * 0.07 }}
-                            className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-md bg-white/5 px-1 text-white lg:gap-2"
-                          >
-                            <StackIcon icon={item.icon} />
-                            <span className="max-w-full truncate text-center text-[10px] leading-tight text-[#D3D3D3] lg:text-xs">
-                              {item.label}
-                            </span>
-                          </motion.div>
-                        ))}
+                {/* Icon panel: always mounted, so open and close are plain CSS transitions that run in
+                    the same 500ms curve as the row height. Fixed height so tiles never stretch mid-animation. */}
+                <div
+                  aria-hidden={!isOpen}
+                  className={`pointer-events-none absolute right-[105px] top-6 hidden h-[162px] w-52 overflow-hidden rounded-lg bg-white/10 transition-opacity md:block lg:top-[48px] lg:h-[204px] lg:w-72 ${ACCORDION_EASE_CSS} ${
+                    isOpen ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <div className="grid h-full grid-cols-2 grid-rows-2 gap-2 p-2 lg:gap-3 lg:p-3">
+                    {service.stack.map((item, i) => (
+                      <div
+                        key={item.label}
+                        style={{ transitionDelay: isOpen ? `${150 + i * 60}ms` : "0ms" }}
+                        className={`flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-md bg-white/5 px-1 text-white transition-[opacity,transform] ${ACCORDION_EASE_CSS} lg:gap-2 ${
+                          isOpen ? "scale-100 opacity-100" : "scale-90 opacity-0"
+                        }`}
+                      >
+                        <StackIcon icon={item.icon} />
+                        <span className="max-w-full truncate text-center text-[10px] leading-tight text-[#D3D3D3] lg:text-xs">
+                          {item.label}
+                        </span>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    ))}
+                  </div>
+                </div>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0 }}
-                      animate={{ height: "auto" }}
-                      exit={{ height: 0 }}
-                      transition={ACCORDION_TRANSITION}
-                      className="overflow-hidden"
-                    >
-                      <p className="w-full px-[30px] pb-6 text-[14px] leading-relaxed text-[#D3D3D3] sm:text-xl md:w-1/2 lg:pb-[48px]">
+                {/* Height animates with grid-template-rows (0fr to 1fr): content stays mounted and the
+                    browser interpolates to its natural height, in sync with every other transition here. */}
+                <div
+                  className={`grid transition-[grid-template-rows] ${ACCORDION_EASE_CSS} ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="md:min-h-[117px] lg:min-h-[148px]">
+                      <p
+                        className={`w-full px-[30px] pb-6 text-[14px] leading-relaxed text-[#D3D3D3] transition-[opacity,transform] ${ACCORDION_EASE_CSS} sm:text-xl md:w-1/2 lg:pb-[48px] ${
+                          isOpen ? "translate-y-0 opacity-100 delay-100" : "-translate-y-1 opacity-0"
+                        }`}
+                      >
                         {service.description}
                       </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    </div>
+                  </div>
+                </div>
               </div>
               </motion.div>
             );
