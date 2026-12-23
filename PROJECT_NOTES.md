@@ -585,3 +585,7 @@ Korisnik šalje ovaj sajt uz CV (`C:\CV PROJECTS\CV\CV 1.9 BACK\Vukašin_Riznić
 - Kontakt mejl je `riznicvukasin@gmail.com` (`api/contact/route.ts` i `ContactForm.tsx`). Resend i dalje šalje sa `onboarding@resend.dev` na tu adresu, pa MORA biti adresa vlasnika Resend naloga; ako nije, forma vraća grešku (proveriti slanjem probne poruke).
 - `ProjectCard` ima jednaku visinu u mreži: `Reveal className="h-full"`, kartica `flex h-full flex-col`, tagovi `mt-auto`. Pill-ovi su uvek u redu ispod naslova.
 
+## Novi CV (2026-12-23)
+- `public/Vukasin_Riznic_CV.pdf` zamenjen novim (bez Afera Digital, bez tvrdnje o PDF sertifikatima, mejl riznicvukasin@gmail.com, case study linkovi). Link na sajtu i Resume dugme na GitHub profilu rade na istoj adresi `/Vukasin_Riznic_CV.pdf`.
+- CV i sajt pominju Javu (Spring Boot) kao jezik/framework; Java projekat je planiran u roku od 2 nedelje, treba ga dodati kao peti projekat kad bude gotov.
+
