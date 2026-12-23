@@ -3,13 +3,41 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
+import { Lock, MailCheck, ShieldCheck, UtensilsCrossed } from "lucide-react";
+import { brandIcons } from "@/components/icons/brand-icons";
 import { SectionLabel } from "@/components/SectionLabel";
 import { Reveal } from "@/components/motion/Reveal";
 import { fadeUp, viewportOnce } from "@/lib/motion";
-import { services } from "@/lib/data";
+import { services, type StackItem } from "@/lib/data";
 
 const ACCORDION_TRANSITION = { duration: 0.5, ease: [0.22, 1, 0.36, 1] } as const;
 const ACCORDION_EASE_CSS = "duration-[500ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
+
+const lucideIcons = {
+  lock: Lock,
+  mail: MailCheck,
+  shield: ShieldCheck,
+  utensils: UtensilsCrossed,
+} as const;
+
+function StackIcon({ icon }: { icon: StackItem["icon"] }) {
+  const brand = brandIcons[icon];
+  if (brand) {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        role="img"
+        aria-hidden
+        fill="currentColor"
+        className="h-7 w-7 lg:h-9 lg:w-9"
+      >
+        <path d={brand.path} />
+      </svg>
+    );
+  }
+  const Lucide = lucideIcons[icon as keyof typeof lucideIcons];
+  return Lucide ? <Lucide aria-hidden strokeWidth={1.5} className="h-7 w-7 lg:h-9 lg:w-9" /> : null;
+}
 
 export function Services() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -19,22 +47,6 @@ export function Services() {
       id="services"
       className="relative w-full overflow-hidden bg-surface pb-[64px] pt-[96px] sm:pb-[100px] sm:pt-[180px]"
     >
-      {/* Preload every accordion preview image so it's already cached before first click */}
-      <div aria-hidden className="invisible absolute h-0 w-0 overflow-hidden">
-        {services.map((service) => (
-          <Image
-            key={service.title}
-            src={service.image}
-            alt=""
-            width={288}
-            height={162}
-            quality={90}
-            sizes="1024px"
-            priority
-          />
-        ))}
-      </div>
-
       <SectionLabel text="Stack" />
 
       <div
@@ -63,7 +75,7 @@ export function Services() {
               <div
                 onClick={() => setOpenIndex(isOpen ? null : index)}
                 className={`relative cursor-pointer overflow-hidden border-b border-[#525252] last:border-b-0 transition-all ${ACCORDION_EASE_CSS} ${
-                  isOpen ? "rounded-xl bg-[#262626]" : "bg-transparent hover:bg-[#EEEEEE]"
+                  isOpen ? "rounded-xl bg-[#262626] md:min-h-[210px] lg:min-h-[300px]" : "bg-transparent hover:bg-[#EEEEEE]"
                 }`}
               >
                 <div
@@ -133,14 +145,22 @@ export function Services() {
                       transition={ACCORDION_TRANSITION}
                       className="absolute right-[105px] top-6 bottom-6 hidden w-52 overflow-hidden rounded-lg bg-white/10 md:block lg:top-[48px] lg:bottom-[48px] lg:w-72"
                     >
-                      <Image
-                        src={service.image}
-                        alt={service.title}
-                        fill
-                        quality={90}
-                        sizes="1024px"
-                        className="object-cover object-top"
-                      />
+                      <div className="grid h-full grid-cols-2 grid-rows-2 gap-2 p-2 lg:gap-3 lg:p-3">
+                        {service.stack.map((item, i) => (
+                          <motion.div
+                            key={item.label}
+                            initial={{ opacity: 0, scale: 0.85 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ ...ACCORDION_TRANSITION, delay: 0.12 + i * 0.07 }}
+                            className="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-md bg-white/5 px-1 text-white lg:gap-2"
+                          >
+                            <StackIcon icon={item.icon} />
+                            <span className="max-w-full truncate text-center text-[10px] leading-tight text-[#D3D3D3] lg:text-xs">
+                              {item.label}
+                            </span>
+                          </motion.div>
+                        ))}
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>

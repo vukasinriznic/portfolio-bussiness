@@ -1,33 +1,64 @@
-export const services = [
+export type StackItem = { label: string; icon: string };
+
+export const services: {
+  title: string;
+  description: string;
+  stack: StackItem[];
+}[] = [
   {
     title: "Backend & APIs",
     description:
       "REST APIs in FastAPI and Node.js with request validation, streaming endpoints and a clean service layer.",
-    image: "/projects/ancora.png",
+    stack: [
+      { label: "FastAPI", icon: "fastapi" },
+      { label: "Node.js", icon: "nodejs" },
+      { label: "Express", icon: "express" },
+      { label: "Laravel", icon: "laravel" },
+    ],
   },
   {
     title: "Databases",
     description:
       "Relational modeling in PostgreSQL and MySQL, using SQLAlchemy and Prisma for queries, relations and migrations.",
-    image: "/projects/mealmuse.jpg",
+    stack: [
+      { label: "PostgreSQL", icon: "postgresql" },
+      { label: "MySQL", icon: "mysql" },
+      { label: "Prisma", icon: "prisma" },
+      { label: "SQLAlchemy", icon: "sqlalchemy" },
+    ],
   },
   {
     title: "Security",
     description:
       "JWT authentication, bcrypt password hashing, email verification and role-based access control.",
-    image: "/projects/tahoservice.jpg",
+    stack: [
+      { label: "JWT", icon: "jwt" },
+      { label: "bcrypt", icon: "lock" },
+      { label: "Email verification", icon: "mail" },
+      { label: "RBAC", icon: "shield" },
+    ],
   },
   {
     title: "Integrations",
     description:
       "Third-party APIs and services in production: Google Gemini, Resend, Google Maps and Spoonacular.",
-    image: "/projects/dajpeticu.jpg",
+    stack: [
+      { label: "Google Gemini", icon: "gemini" },
+      { label: "Resend", icon: "resend" },
+      { label: "Google Maps", icon: "googlemaps" },
+      { label: "Spoonacular", icon: "utensils" },
+    ],
   },
   {
     title: "Deployment",
     description:
       "Shipping to production on Vercel, Render and Supabase, with GitHub Actions workflows and basic Docker.",
-    image: "/projects/matiola.jpg",
+    stack: [
+      { label: "Vercel", icon: "vercel" },
+      { label: "Render", icon: "render" },
+      { label: "GitHub Actions", icon: "githubactions" },
+      { label: "Docker", icon: "docker" },
+    ],
   },
 ];
 
