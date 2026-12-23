@@ -64,7 +64,7 @@ export default function ProjektiPage() {
       >
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
           {projects.map((project) => (
-            <Reveal key={project.title}>
+            <Reveal key={project.title} className="h-full">
               <ProjectCard project={project} />
             </Reveal>
           ))}

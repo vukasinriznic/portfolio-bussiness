@@ -115,12 +115,4 @@ export const projects: {
     caseStudy: "mealmuse",
     featured: true,
   },
-  {
-    title: "Matiola",
-    description: "Online flower shop built with Next.js.",
-    tags: ["Next.js", "E-Commerce"],
-    image: "/projects/matiola.jpg",
-    url: "https://matiola-flowershop.vercel.app",
-    repo: "https://github.com/vukasinriznic/matiola_flowershop",
-  },
 ];

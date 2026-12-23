@@ -580,3 +580,8 @@ Korisnik šalje ovaj sajt uz CV (`C:\CV PROJECTS\CV\CV 1.9 BACK\Vukašin_Riznić
 - `ProjectCard`: kad projekat ima i `caseStudy` i `repo`, prikazuju se OBA pill-a (Case study + Code). Header kartice je `flex-wrap`, a naslov `min-w-[9rem]`, pa pill-ovi prelaze u novi red umesto da zgnječe naslov.
 - TahoService: `/projekti/tahoservice` dodat (izvor: README spojen na main, `/reports` potvrđen na produkciji). Sve 4 kartice sa case study-jem imaju oba pill-a osim Daj Peticu (samo Case study, repo privatan).
 
+## Matiola izbačena, mejl, jednake kartice (2026-12-23)
+- Matiola uklonjena iz `data.ts` i `public/projects/matiola.jpg` obrisan. Na sajtu je 4 projekta (Ancora, TahoService, Daj Peticu, MealMuse), sva četiri sa case study stranicom.
+- Kontakt mejl je `riznicvukasin@gmail.com` (`api/contact/route.ts` i `ContactForm.tsx`). Resend i dalje šalje sa `onboarding@resend.dev` na tu adresu, pa MORA biti adresa vlasnika Resend naloga; ako nije, forma vraća grešku (proveriti slanjem probne poruke).
+- `ProjectCard` ima jednaku visinu u mreži: `Reveal className="h-full"`, kartica `flex h-full flex-col`, tagovi `mt-auto`. Pill-ovi su uvek u redu ispod naslova.
+

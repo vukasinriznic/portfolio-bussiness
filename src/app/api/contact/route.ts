@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const TO_EMAIL = "vukasin.afera@gmail.com";
+const TO_EMAIL = "riznicvukasin@gmail.com";
 const MIN_FILL_TIME_MS = 2000;
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 3;

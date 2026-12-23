@@ -138,8 +138,8 @@ export function ContactForm() {
         {status === "error" && (
           <p className="text-sm font-medium text-red-500">
             Something went wrong, please try again or email me directly at{" "}
-            <a href="mailto:vukasin.afera@gmail.com" className="underline">
-              vukasin.afera@gmail.com
+            <a href="mailto:riznicvukasin@gmail.com" className="underline">
+              riznicvukasin@gmail.com
             </a>
             .
           </p>

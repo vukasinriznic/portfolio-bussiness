@@ -23,7 +23,7 @@ export function Work() {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
           {projects.filter((project) => project.featured).map((project) => (
-            <Reveal key={project.title}>
+            <Reveal key={project.title} className="h-full">
               <ProjectCard project={project} sizes="(min-width: 640px) 62vw, 100vw" />
             </Reveal>
           ))}

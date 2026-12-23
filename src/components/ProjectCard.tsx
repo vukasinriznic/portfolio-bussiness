@@ -12,7 +12,7 @@ export function ProjectCard({
   sizes?: string;
 }) {
   return (
-    <div className="group relative block cursor-pointer overflow-hidden bg-white p-[2px] transition-shadow hover:shadow-md">
+    <div className="group relative flex h-full cursor-pointer flex-col overflow-hidden bg-white p-[2px] transition-shadow hover:shadow-md">
       {/* Stretched link: the whole card opens the live site, while the GitHub
           link below sits above it (z-20) so the two links never nest. */}
       <a
@@ -42,10 +42,10 @@ export function ProjectCard({
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 px-[14px] pt-[28px] pb-[32px] lg:px-[16px] lg:pt-[32px] lg:pb-[36px]">
-        <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-3">
-            <h3 className="line-clamp-2 min-w-[9rem] flex-1 text-[18px] font-medium text-foreground sm:text-[24px]">
+      <div className="flex flex-1 flex-col gap-4 px-[14px] pt-[28px] pb-[32px] lg:px-[16px] lg:pt-[32px] lg:pb-[36px]">
+        <div className="flex flex-1 flex-col gap-2">
+          <div className="flex flex-col items-start gap-3">
+            <h3 className="line-clamp-2 text-[18px] font-medium text-foreground sm:text-[24px]">
               {project.title}
             </h3>
             <div className="relative z-20 flex shrink-0 items-center gap-2">
@@ -77,7 +77,7 @@ export function ProjectCard({
             {project.description}
           </p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="mt-auto flex flex-wrap gap-3">
           {project.tags.map((tag) => (
             <span
               key={tag}
