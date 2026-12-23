@@ -197,6 +197,103 @@ export const caseStudies: CaseStudy[] = [
     ],
   },
   {
+    slug: "tahoservice",
+    title: "TahoService",
+    summary:
+      "A role-based tachograph servicing app: clients book services, technicians record diagnostics and repairs, administrators manage parts and reports. Laravel and PostgreSQL, with 91 feature tests.",
+    liveUrl: "https://tahoservice.onrender.com/login",
+    repoUrl: "https://github.com/vukasinriznic/tahoservice",
+    facts: [
+      { label: "Role", value: "Built the application and later hardened it" },
+      { label: "Stack", value: "Laravel 12, PHP, PostgreSQL, Blade" },
+      { label: "Hosting", value: "Render (Docker), Supabase PostgreSQL (free tiers)" },
+      { label: "Quality", value: "91 feature tests, 323 assertions" },
+    ],
+    sections: [
+      {
+        heading: "The problem",
+        paragraphs: [
+          "A tachograph service shop has a small, strict workflow: a client books a service for a vehicle, a technician records a diagnostic and then a repair with the seal number and the spare parts used, and an administrator keeps the parts inventory and reads summary reports. Each role must see only what it needs, and the stock must never go wrong.",
+        ],
+      },
+      {
+        heading: "Architecture",
+        paragraphs: [
+          "A server-rendered Laravel 12 application with Blade views and three roles stored on the user: client, technician and administrator. Eloquent talks to PostgreSQL in production, MariaDB or MySQL locally, and an in-memory SQLite database in the tests. It runs as a Docker service on Render with the database on Supabase.",
+        ],
+        steps: [
+          "A client books a service request. Its status starts as booked.",
+          "A technician saves a diagnostic. The request moves to diagnostic finished and the technician is assigned to it.",
+          "The technician saves a repair with the work done, the seal number and the parts used. This is accepted only from the diagnostic-finished status.",
+          "Saving the repair decrements the stock and marks the request done, all in one database transaction.",
+        ],
+      },
+      {
+        heading: "Key decisions and trade-offs",
+        decisions: [
+          {
+            title: "Server-rendered Blade instead of an SPA and an API",
+            chose:
+              "The whole workflow is forms and lists, so Blade keeps the code small and there is one deployable.",
+            cost: "There is no API to reuse from another client.",
+          },
+          {
+            title: "A role enum plus one middleware",
+            chose:
+              "Role middleware on route groups is easy to read and audit, and per-record rules such as who owns a request are written in the controllers.",
+            cost: "It is coarse. Ownership rules live in controllers rather than in policies.",
+          },
+          {
+            title: "Stock is decremented inside a transaction with row locks",
+            chose:
+              "Saving a repair locks the request and each part row. Insufficient stock or a wrong status aborts the whole save, so a failure never leaves a half-written repair.",
+            cost: "The locks only matter on PostgreSQL and MySQL. The tests run on SQLite, which ignores them, so concurrent behaviour is not tested.",
+          },
+          {
+            title: "Report averages computed in PHP",
+            chose:
+              "The average processing time is calculated from the rows instead of with a database date-difference function, so one query works on SQLite, MySQL and PostgreSQL.",
+            cost: "Fine for a small table. A large one would need per-driver SQL.",
+          },
+        ],
+      },
+      {
+        heading: "Real bugs found and fixed",
+        paragraphs: [
+          "I went back through the application with a tester's eye and every fix below has a test that failed before the fix.",
+        ],
+        bullets: [
+          "A client could open another client's service request by changing the ID in the address. Clients can now open only their own, while staff can open any.",
+          "The reports page used a MySQL-only date function, so it failed on PostgreSQL. It now computes the average in PHP, and I confirmed the page loads on the production database.",
+          "The active-technicians figure always showed 0 because it counted the wrong relation. It now counts through the assigned technician and shows the real number.",
+          "Saving a repair is now one transaction that checks the request status, rejects a quantity below 1 and insufficient stock, and decrements the stock only when everything is valid.",
+          "A diagnostic is accepted only for a booked request, and booking with an existing vehicle requires that the vehicle belongs to that client.",
+          "Several Breeze controllers redirected to a route that did not exist and returned a 500. They now redirect to the home page.",
+        ],
+      },
+      {
+        heading: "Replacing generated tests with real ones",
+        paragraphs: [
+          "The first tests were generated by a scaffolding tool and no longer matched the application: four of the files depended on a package that was not installed, so the whole suite crashed before running a single test. I replaced them with role-based feature tests: every role against 15 pages, ownership rules, the repair workflow with a rollback on insufficient stock, the reports and the admin CRUD. 91 tests with 323 assertions now pass in about ten seconds.",
+        ],
+      },
+      {
+        heading: "Honesty about what is not built",
+        paragraphs: [
+          "My earlier notes claimed the app generates PDF sealing certificates. When I checked the code, there is no PDF library and the column that would hold a path is never written or read. I corrected the claim everywhere, including this portfolio, and the README lists it under not implemented. The same section lists the other gaps: no CI, a Docker image that runs as root on a development server, and forms that can be opened in any status even though saving is checked.",
+        ],
+      },
+      {
+        heading: "What I would do differently",
+        bullets: [
+          "Run the tests in CI against PostgreSQL, so database-specific behaviour such as the row locks is actually exercised.",
+          "Store sessions in the database. They live on the container's disk, so a restart logs everyone out and a form opened before it fails with a 419 error.",
+          "Move ownership rules into policies and add real PDF certificate generation, which the workflow clearly needs.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "dajpeticu",
     title: "Daj Peticu",
     summary:

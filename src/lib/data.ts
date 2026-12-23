@@ -91,6 +91,7 @@ export const projects: {
     image: "/projects/tahoservice.jpg",
     url: "https://tahoservice.onrender.com/login",
     repo: "https://github.com/vukasinriznic/tahoservice",
+    caseStudy: "tahoservice",
     featured: true,
   },
   {

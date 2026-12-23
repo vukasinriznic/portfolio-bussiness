@@ -578,5 +578,5 @@ Korisnik šalje ovaj sajt uz CV (`C:\CV PROJECTS\CV\CV 1.9 BACK\Vukašin_Riznić
 - Dodate stranice `/projekti/ancora` i `/projekti/mealmuse` u `case-studies.ts` (izvor: njihovi CASE_STUDY.md na GitHub-u, sve tvrdnje proverene u kodu; bez detalja koji olakšavaju zloupotrebu).
 - `CaseStudy` ima opciono `repoUrl` -> dugme "View source" na stranici (Daj Peticu ga nema jer je repo privatan).
 - `ProjectCard`: kad projekat ima i `caseStudy` i `repo`, prikazuju se OBA pill-a (Case study + Code). Header kartice je `flex-wrap`, a naslov `min-w-[9rem]`, pa pill-ovi prelaze u novi red umesto da zgnječe naslov.
-- TahoService i dalje ima samo "Code" (case study nije napisan, TODO).
+- TahoService: `/projekti/tahoservice` dodat (izvor: README spojen na main, `/reports` potvrđen na produkciji). Sve 4 kartice sa case study-jem imaju oba pill-a osim Daj Peticu (samo Case study, repo privatan).
 
