@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import Image from "next/image";
-import { Lock, MailCheck, ShieldCheck, UtensilsCrossed } from "lucide-react";
+import { Coffee, Lock, MailCheck, ShieldCheck, UtensilsCrossed } from "lucide-react";
 import { brandIcons } from "@/components/icons/brand-icons";
 import { SectionLabel } from "@/components/SectionLabel";
 import { Reveal } from "@/components/motion/Reveal";
@@ -14,6 +14,7 @@ const ACCORDION_TRANSITION = { duration: 0.5, ease: [0.22, 1, 0.36, 1] } as cons
 const ACCORDION_EASE_CSS = "duration-[500ms] ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 const lucideIcons = {
+  java: Coffee,
   lock: Lock,
   mail: MailCheck,
   shield: ShieldCheck,

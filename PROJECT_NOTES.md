@@ -554,7 +554,7 @@ Korisnik šalje ovaj sajt uz CV (`C:\CV PROJECTS\CV\CV 1.9 BACK\Vukašin_Riznić
 - Korisnik ponekad SAM menja kod direktno (preko editora/hook-a, vidljivo kroz system-reminder poruke usred sesije) — to su NAMERNE izmene, ne prepisuj ih nazad bez pitanja, samo ih uzmi u obzir i nastavi.
 
 ## Stack accordion: ikonice umesto screenshota (2026-12-23)
-- Otvoreno polje u Stack sekciji više ne prikazuje sliku projekta nego 2x2 mrežu ikonica sa nazivom (Backend & APIs: FastAPI/Node.js/Express/Laravel; Databases: PostgreSQL/MySQL/Prisma/SQLAlchemy; Security: JWT/bcrypt/Email verification/RBAC; Integrations: Gemini/Resend/Google Maps/Spoonacular; Deployment: Vercel/Render/GitHub Actions/Docker).
+- Otvoreno polje u Stack sekciji više ne prikazuje sliku projekta nego 2x2 mrežu ikonica sa nazivom (Backend & APIs: FastAPI/Node.js/Java/Laravel (Java je lucide Coffee ikonica, jer Simple Icons više nema Java logo); Databases: PostgreSQL/MySQL/Prisma/SQLAlchemy; Security: JWT/bcrypt/Email verification/RBAC; Integrations: Gemini/Resend/Google Maps/Spoonacular; Deployment: Vercel/Render/GitHub Actions/Docker).
 - `services[]` u `data.ts` ima `stack: {label, icon}[]` umesto `image`. Logoi su u `src/components/icons/brand-icons.ts` (SVG putanje iz Simple Icons, CC0, generisane jednom, bez runtime zavisnosti); bez brand logoa (bcrypt, mail, RBAC, Spoonacular) koriste lucide ikonice (`lucideIcons` mapa u `Services.tsx`).
 - Preload skrivenih slika u Services uklonjen. Otvoren red ima `md:min-h-[210px] lg:min-h-[300px]` da 2x2 mreža uvek staje i kod kratkih opisa (Security).
 - Panel se i dalje vidi samo od `md` naviše (kao i ranije slika).

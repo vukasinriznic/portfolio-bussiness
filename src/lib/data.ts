@@ -12,7 +12,7 @@ export const services: {
     stack: [
       { label: "FastAPI", icon: "fastapi" },
       { label: "Node.js", icon: "nodejs" },
-      { label: "Express", icon: "express" },
+      { label: "Java", icon: "java" },
       { label: "Laravel", icon: "laravel" },
     ],
   },
